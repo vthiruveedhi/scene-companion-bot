@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ComfyUI & Ollama Chat</title>
+    <link rel="stylesheet" href="/static/style.css?v=20260420c">
+</head>
+<body>
+    <div class="chat-container" id="chat-container">
+        <header class="chat-header">
+            <div class="logo-area">
+                <div class="glow-orb"></div>
+                <h1>Roleplay Chat</h1>
+            </div>
+            <div class="header-actions">
+                <p>Powered by Ollama & ComfyUI</p>
+                <button type="button" id="clear-chat-btn">Clear</button>
+            </div>
+        </header>
+        <div class="top-tabs">
+            <button type="button" id="tab-chat-btn" class="top-tab active">Chat</button>
+            <button type="button" id="tab-images-btn" class="top-tab">Images</button>
+            <button type="button" id="tab-memory-btn" class="top-tab">Memory</button>
+        </div>
+        <main class="chat-box" id="chat-box">
+            <!-- Messages will appear here -->
+            <div class="message ai-message welcome-message">
+                <div class="message-content">
+                    <p>Hi! Chat with me or request an image. I can generate images based on our conversation.</p>
+                </div>
+            </div>
+        </main>
+        <section class="images-view" id="images-view" style="display:none;">
+            <div class="images-grid" id="images-grid"></div>
+        </section>
+        <section class="memory-view" id="memory-view" style="display:none;">
+            <div class="memory-panel">
+                <div class="memory-panel-header">
+                    <div>
+                        <h2>Memory</h2>
+                        <p id="memory-status-line">Pinned facts, story state, and older conversation.</p>
+                    </div>
+                    <div class="memory-toolbar">
+                        <button type="button" class="memory-secondary-btn" id="memory-refresh-btn">Refresh</button>
+                        <button type="button" class="memory-secondary-btn" id="memory-reset-btn">Reset</button>
+                    </div>
+                </div>
+                <div class="memory-quick-add">
+                    <select id="memory-add-type" aria-label="Memory add type">
+                        <option value="pin:instructions">Pin instruction</option>
+                        <option value="pin:preferences">Pin preference</option>
+                        <option value="pin:facts" selected>Pin fact</option>
+                        <option value="add:summary">Add summary</option>
+                    </select>
+                    <input type="text" id="memory-add-input" placeholder="Add a durable fact or summary line" autocomplete="off">
+                    <button type="button" id="memory-add-btn">Add</button>
+                </div>
+                <div class="memory-scene-editor">
+                    <div class="memory-card-header">
+                        <h3>Scene Quick Set</h3>
+                    </div>
+                    <div class="memory-scene-grid">
+                        <select id="memory-scene-key" aria-label="Scene memory key"></select>
+                        <select id="memory-scene-value" aria-label="Scene memory value"></select>
+                        <input type="text" id="memory-scene-custom" placeholder="Custom value" autocomplete="off">
+                        <button type="button" id="memory-scene-apply-btn">Set</button>
+                    </div>
+                    <div class="memory-scene-current" id="memory-scene-current"></div>
+                </div>
+                <div class="memory-stack" id="memory-story-state"></div>
+                <div class="memory-card">
+                    <div class="memory-card-header">
+                        <h3>Pinned Instructions</h3>
+                    </div>
+                    <div class="memory-list" id="memory-pinned-instructions"></div>
+                </div>
+                <div class="memory-card">
+                    <div class="memory-card-header">
+                        <h3>Pinned Preferences</h3>
+                    </div>
+                    <div class="memory-list" id="memory-pinned-preferences"></div>
+                </div>
+                <div class="memory-card">
+                    <div class="memory-card-header">
+                        <h3>Pinned Facts</h3>
+                    </div>
+                    <div class="memory-list" id="memory-pinned-facts"></div>
+                </div>
+                <div class="memory-card">
+                    <div class="memory-card-header">
+                        <h3>Rolling Summary</h3>
+                    </div>
+                    <div class="memory-list" id="memory-summary-list"></div>
+                </div>
+            </div>
+        </section>
+        <div class="input-area">
+            <div class="slash-menu" id="slash-menu" hidden aria-hidden="true">
+                <div class="slash-menu-header">
+                    <span class="slash-menu-title">Commands</span>
+                    <span class="slash-menu-hint">Tap to insert</span>
+                </div>
+                <div class="slash-menu-list" id="slash-menu-list" role="listbox" aria-label="Slash commands"></div>
+            </div>
+            <form id="chat-form">
+                <input type="text" id="chat-input" placeholder="Type a message..." autocomplete="off" required>
+                <button type="button" id="image-btn" title="Generate image from current scene">
+                    <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                        <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                </button>
+                <button type="submit" id="send-btn">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </div>
+    <div class="image-lightbox" id="image-lightbox" style="display:none;">
+        <button type="button" class="image-lightbox-close" id="image-lightbox-close" aria-label="Close image viewer">Close</button>
+        <button type="button" class="image-lightbox-nav image-lightbox-prev" id="image-lightbox-prev" aria-label="Previous image">‹</button>
+        <button type="button" class="image-lightbox-nav image-lightbox-next" id="image-lightbox-next" aria-label="Next image">›</button>
+        <div class="image-lightbox-status" id="image-lightbox-status" aria-live="polite"></div>
+        <div class="image-lightbox-backdrop" id="image-lightbox-backdrop">
+            <img id="image-lightbox-img" alt="Expanded generated image">
+        </div>
+    </div>
+    <script src="/static/app.js?v=20260420c"></script>
+</body>
+</html>

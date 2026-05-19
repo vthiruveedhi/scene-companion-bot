@@ -1,0 +1,1 @@
+Generate an image of this scene

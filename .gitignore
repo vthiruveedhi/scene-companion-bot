@@ -1,0 +1,95 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ComfyUI specific
+output/
+temp/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.mp4
+*.mkv
+
+# Chat app history & logs
+custom_chat_app/chat_history.json
+custom_chat_app/sessions.json
+custom_chat_app/scene_memory.json
+custom_chat_app/backups/
+custom_chat_app/tts_output/
+custom_chat_app/tts_reference/
+custom_chat_app/tts_cache.json
+custom_chat_app/.hf_cache/
+custom_chat_app/bin/
+custom_chat_app/certs/
+custom_chat_app/logs/
+custom_chat_app/secrets/
+custom_chat_app/config/ngrok.yml
+custom_chat_app/secrets/ngrok_authtoken.txt
+*.log
+readme-token.md
+_public_export*/
+
+# Models & weights (too large)
+models/**/*.safetensors
+models/**/*.ckpt
+models/**/*.pt
+models/**/*.pth
+models/**/*.bin
+
+# User data
+user/
+input/
+
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
